@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5ff">
+  <meta name="description" content="Đếm ngược đến sinh nhật và mở lời chúc dành riêng cho Mỹ Phương.">
+  <title>Sinh nhật Mỹ Phương</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script src="birthday-gifts.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <main class="birthday-card">
+      <div class="birthday-cake" aria-label="Chiếc bánh sinh nhật">
+        <div class="cake-candles" aria-hidden="true">
+          <span class="cake-candle"><span class="candle-flame"></span><span class="candle-gem">♥</span><span class="candle-digit">?</span></span>
+          <span class="cake-candle"><span class="candle-flame"></span><span class="candle-gem">♥</span><span class="candle-digit">?</span></span>
+        </div>
+        <div class="cake-decorations" aria-hidden="true">
+          <span class="cake-berry berry-one"></span>
+          <span class="cake-berry berry-two"></span>
+          <span class="cake-berry berry-three"></span>
+          <span class="cake-flower flower-one">✦</span>
+          <span class="cake-flower flower-two">✦</span>
+          <span class="cake-flower flower-three">✦</span>
+          <span class="cake-sprinkle sprinkle-one"></span>
+          <span class="cake-sprinkle sprinkle-two"></span>
+          <span class="cake-sprinkle sprinkle-three"></span>
+        </div>
+        <div class="cake-top"></div>
+        <div class="cake-layer"></div>
+        <div class="cake-plate"></div>
+      </div>
+      <div class="birthday-content">
+        <birthday-countdown role="region" aria-labelledby="countdown-title" hidden>
+          <p class="occasion">
+            <span class="occasion-dot" aria-hidden="true"></span>
+            <span>Hẹn đến ngày</span>
+            <time></time>
+          </p>
+          <h1 id="countdown-title" tabindex="-1"><span>Sắp đến</span> <em>sinh nhật rồi!</em></h1>
+          <p class="intro">Cùng đếm ngược đến ngày thổi nến nhé!</p>
+
+          <div class="countdown" role="timer" aria-label="Thời gian còn lại">
+            <div class="countdown-unit"><span class="countdown-value">00</span><span class="countdown-label">Ngày</span></div>
+            <span class="countdown-divider" aria-hidden="true">:</span>
+            <div class="countdown-unit"><span class="countdown-value">00</span><span class="countdown-label">Giờ</span></div>
+            <span class="countdown-divider" aria-hidden="true">:</span>
+            <div class="countdown-unit"><span class="countdown-value">00</span><span class="countdown-label">Phút</span></div>
+            <span class="countdown-divider" aria-hidden="true">:</span>
+            <div class="countdown-unit countdown-unit-pink"><span class="countdown-value">00</span><span class="countdown-label">Giây</span></div>
+          </div>
+        </birthday-countdown>
+
+        <birthday-celebration role="region" aria-labelledby="celebration-title" hidden>
+          <p class="occasion">
+            <span class="occasion-dot" aria-hidden="true"></span>
+            <span>Đến ngày rồi</span>
+            <time></time>
+          </p>
+          <h1 id="celebration-title" tabindex="-1"><span>Chúc mừng</span> <em>sinh nhật!</em></h1>
+          <p class="intro"></p>
+          <a class="bag-link" id="open-bag" href="#tui" hidden>
+            <img src="assets/wish-bag.png" width="46" height="46" alt="">
+            <span>Túi lời chúc</span>
+            <span class="bag-count" id="bag-count" aria-live="polite"></span>
+          </a>
+          <p class="gift-hint" id="gift-hint"><span aria-hidden="true">✦</span> Chạm màn hình để bắn pháo hoa. Chạm vào hoa hoặc quà để mở lời chúc.</p>
+          <birthday-gifts role="group" aria-label="Bó hoa và hộp quà" aria-describedby="gift-hint"></birthday-gifts>
+          <canvas id="celebration-canvas" aria-hidden="true"></canvas>
+        </birthday-celebration>
+
+        <p class="visually-hidden" id="birthday-status" role="status"></p>
+
+        <noscript>
+          <h1>Sinh nhật Mỹ Phương</h1>
+          <p class="error-message">Hãy bật JavaScript để xem bộ đếm và lời chúc.</p>
+        </noscript>
+      </div>
+    </main>
+
+    <main id="wish-bag" class="wish-bag" aria-labelledby="bag-title" hidden>
+      <header class="bag-header">
+        <img src="assets/wish-bag.png" width="112" height="112" alt="">
+        <div class="bag-heading">
+          <h1 id="bag-title" tabindex="-1">Túi <em>lời chúc</em></h1>
+          <div class="bag-progress">
+            <progress id="wish-progress" aria-label="Số lời chúc đã thu thập"></progress>
+            <span id="collection-count" aria-live="polite"></span>
+          </div>
+        </div>
+        <div class="bag-actions">
+          <a class="back-home" href="#home"><span aria-hidden="true">←</span> Về trang chính</a>
+          <button class="reset-bag" id="reset-bag" type="button" aria-haspopup="dialog" disabled>
+            <span aria-hidden="true">↺</span> Làm rỗng túi
+          </button>
+        </div>
+      </header>
+      <ul class="wish-grid" id="wish-list" aria-label="Bộ sưu tập lời chúc"></ul>
+    </main>
+
+    <template id="locked-wish-template">
+      <button type="button" class="locked-wish" data-kind="present" aria-haspopup="dialog">
+        <span class="gift-art" aria-hidden="true">
+          <span class="gift-ribbon"></span>
+          <span class="gift-question">?</span>
+        </span>
+      </button>
+    </template>
+
+    <footer class="site-footer">
+      <span class="privacy-icon" aria-hidden="true"></span>
+      <span id="privacy-note">Túi lời chúc được lưu trên trình duyệt này.</span>
+    </footer>
+  </div>
+
+  <dialog class="settings-dialog" id="reset-dialog" aria-labelledby="reset-title" aria-describedby="reset-help">
+    <header class="dialog-header">
+      <h2 id="reset-title">Làm rỗng túi lời chúc?</h2>
+    </header>
+    <p id="reset-help">Tất cả lời chúc đã mở sẽ được khóa lại. Bạn có thể chạm vào hoa và quà trên trang chính để thu thập lại từ đầu.</p>
+    <div class="reset-actions">
+      <button type="button" id="cancel-reset" autofocus>Hủy</button>
+      <button type="button" class="primary-button" id="confirm-reset">Làm rỗng túi</button>
+    </div>
+  </dialog>
+
+  <dialog class="settings-dialog" id="locked-dialog" aria-labelledby="locked-title" aria-describedby="locked-help">
+    <header class="dialog-header">
+      <h2 id="locked-title">Lời chúc chưa mở khóa</h2>
+      <button class="close-button" id="close-locked" type="button" aria-label="Đóng">×</button>
+    </header>
+    <p id="locked-help"></p>
+    <a href="#home" class="primary-button"><span aria-hidden="true">←</span> Về trang chính</a>
+  </dialog>
+
+</body>
+</html>

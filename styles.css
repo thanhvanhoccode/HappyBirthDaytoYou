@@ -1,0 +1,1271 @@
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #202650;
+  background: #f6f5ff;
+  --ink: #202650;
+  --muted: #535979;
+  --blue: #4945b6;
+  --pink: #b73672;
+  --border: #e3e2f2;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  min-width: 280px;
+  min-height: 100vh;
+  margin: 0;
+  background: radial-gradient(ellipse at 8% 6%, #eae9ff 0%, transparent 49%),
+    radial-gradient(ellipse at 96% 89%, #fce3f0 0%, transparent 45%), #f8f7ff;
+}
+
+button, input, select { font: inherit; }
+button:enabled { cursor: pointer; }
+[hidden] { display: none !important; }
+
+@media (any-hover: hover) and (any-pointer: fine) {
+  :root {
+    --cake-cursor: url("assets/cake-cursor.png") 5 12;
+    --cake-cursor-hover: url("assets/cake-cursor-hover.png") 4 12;
+    cursor: var(--cake-cursor), auto;
+  }
+
+  :is(a[href], button:enabled, select:enabled):not([aria-disabled="true"]) {
+    cursor: var(--cake-cursor-hover), pointer;
+  }
+
+  input[type="text"]:enabled:not([aria-disabled="true"]) { cursor: var(--cake-cursor-hover), text; }
+  :is(button, select, input[type="text"]):disabled, [aria-disabled="true"] { cursor: var(--cake-cursor), default; }
+}
+
+:focus-visible {
+  outline: 3px solid #635dd8;
+  outline-offset: 4px;
+}
+
+.page {
+  width: min(1180px, calc(100% - 72px));
+  margin-inline: auto;
+  padding-top: 30px;
+}
+
+.page:has(> .birthday-card:not([hidden])) {
+  width: min(1440px, calc(100% - clamp(20px, 4vw, 64px)));
+  padding-top: clamp(12px, 2vw, 24px);
+}
+
+.birthday-card {
+  --card-paper: #faf8ff;
+  position: relative;
+  display: flex;
+  isolation: isolate;
+  min-height: clamp(560px, 100svh - 90px, 900px);
+  border: 1px solid #e4e1f3;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #efeafd, #dedaf7 70%, #f6e3ef);
+  box-shadow: 0 24px 70px -38px #3e398367;
+}
+
+.birthday-content {
+  display: flex;
+  width: 65%;
+  min-width: 0;
+  z-index: 2;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 62px clamp(82px, 12vw, 200px) 58px clamp(31px, 4.6vw, 67px);
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--card-paper) 75%, transparent 100%);
+}
+
+.birthday-cake {
+  position: absolute;
+  z-index: 1;
+  right: clamp(52px, 7vw, 110px);
+  bottom: 62px;
+  width: clamp(210px, 22vw, 278px);
+  height: 328px;
+  pointer-events: none;
+}
+
+.cake-layer {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 14px;
+  width: 92%;
+  height: 158px;
+  transform: translateX(-50%);
+  overflow: hidden;
+  border-radius: 0 0 50% 50% / 0 0 23px 23px;
+  background: linear-gradient(140deg, #fffaf2 0 17%, #f5b7cf 18% 43%, #fffaf2 44% 57%, #dc78a5 58% 100%);
+  box-shadow:
+    inset 16px 0 22px -10px #ffffff66,
+    inset -20px -10px 24px #b95f8c30;
+}
+
+.cake-layer::before {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 46px;
+  border-radius: 0 0 50% 50% / 0 0 23px 23px;
+  background: #fffaf2;
+  box-shadow: 0 4px 0 #edabc4, 0 7px 10px #7d365918;
+  content: "";
+}
+
+.cake-layer::after {
+  position: absolute;
+  inset: 58px 12% 24px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 8% 20%, #fff5bb 0 3px, transparent 4px),
+    radial-gradient(circle at 26% 68%, #7066c9 0 3px, transparent 4px),
+    radial-gradient(circle at 44% 26%, #ef79aa 0 4px, transparent 5px),
+    radial-gradient(circle at 62% 72%, #fff5bb 0 3px, transparent 4px),
+    radial-gradient(circle at 78% 34%, #7066c9 0 3px, transparent 4px),
+    radial-gradient(circle at 92% 66%, #ef79aa 0 4px, transparent 5px);
+  content: "";
+  opacity: .95;
+}
+
+.cake-top {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: 154px;
+  width: 92%;
+  height: 66px;
+  transform: translateX(-50%);
+  border: 0;
+  border-radius: 50%;
+  background: linear-gradient(160deg, #fffdf7, #f3bacf);
+  box-shadow: inset -16px -12px 20px #b95f8c14, 0 7px 12px #b95f8c20;
+}
+
+.cake-top::before {
+  position: absolute;
+  inset: 14px 18px auto;
+  height: 18px;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 12% 50%, #fff5b8 0 4px, transparent 5px),
+    radial-gradient(ellipse at 28% 28%, #b55cc0 0 4px, transparent 5px),
+    radial-gradient(ellipse at 44% 55%, #fff 0 5px, transparent 6px),
+    radial-gradient(ellipse at 61% 28%, #ef79aa 0 4px, transparent 5px),
+    radial-gradient(ellipse at 78% 58%, #fff5b8 0 4px, transparent 5px),
+    radial-gradient(ellipse at 91% 35%, #8b82d8 0 4px, transparent 5px);
+  content: "";
+}
+
+.cake-plate {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: 12px;
+  width: 108%;
+  height: 28px;
+  transform: translateX(-50%);
+  border: 0;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #fff, #cbc5ee);
+  box-shadow: 0 8px 15px #51478329, 0 15px 18px #51478318;
+}
+
+.cake-candles {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: 202px;
+  display: flex;
+  min-width: 92px;
+  max-width: 160px;
+  justify-content: center;
+  gap: 8px;
+  transform: translateX(-50%);
+}
+
+.cake-candle {
+  position: relative;
+  display: grid;
+  width: 44px;
+  height: 82px;
+  place-items: end center;
+  border: 0;
+  border-radius: 10px 10px 6px 6px;
+  background:
+    linear-gradient(90deg, transparent 0 42%, #fff8 43% 54%, transparent 55%),
+    linear-gradient(180deg, #f3bbd0, #ce70a1);
+  box-shadow: inset -7px 0 10px #9a477b22, 0 8px 14px #55497832;
+  transform-origin: bottom center;
+  animation: candle-sway 3.2s ease-in-out infinite alternate;
+}
+
+.cake-candle:nth-child(even) {
+  border: 0;
+  background:
+    linear-gradient(90deg, transparent 0 42%, #fff9 43% 54%, transparent 55%),
+    linear-gradient(180deg, #cac5f4, #7770c9);
+  animation-delay: -.8s;
+}
+
+.cake-candle::after {
+  position: absolute;
+  z-index: 3;
+  top: -7px;
+  left: 50%;
+  width: 2px;
+  height: 9px;
+  transform: translateX(-50%);
+  border-radius: 2px;
+  background: #4c3b52;
+  content: "";
+}
+
+.candle-gem {
+  position: absolute;
+  z-index: 1;
+  top: 7px;
+  left: 50%;
+  width: auto;
+  height: auto;
+  transform: translateX(-50%);
+  color: #fff8dc;
+  font-size: 12px;
+  line-height: 1;
+  text-shadow: 0 1px 3px #b43d75, 0 0 5px #fff;
+}
+
+.candle-digit {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 15px;
+  color: #fff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1;
+  text-shadow: 0 2px 2px #78385e66, 0 0 8px #fff8;
+}
+
+.candle-flame {
+  position: absolute;
+  left: 50%;
+  top: -24px;
+  width: 14px;
+  height: 22px;
+  transform: translateX(-50%) rotate(2deg);
+  border-radius: 72% 72% 72% 28%;
+  background: #ffc95c;
+  border: 1px solid #fff1c2;
+  box-shadow: 0 0 16px #ffc95c, 0 0 28px #ff9e66;
+  animation: candle-flicker 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes candle-flicker {
+  from { transform: translateX(-50%) rotate(-3deg) scale(.94); }
+  to { transform: translateX(-50%) translateY(-1px) rotate(3deg) scale(1.05); }
+}
+
+@keyframes candle-sway {
+  from { transform: rotate(-1deg); }
+  to { transform: rotate(1deg); }
+}
+
+.cake-decorations {
+  position: absolute;
+  z-index: 6;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cake-berry {
+  position: absolute;
+  z-index: 8;
+  width: 19px;
+  height: 19px;
+  border: 2px solid #fff6e8;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #fff 0 2px, #7d70d6 3px 55%, #5149a3 56%);
+  box-shadow: 0 4px 8px #51478342;
+}
+
+.berry-one { left: 10%; bottom: 133px; }
+.berry-two { right: 9%; bottom: 116px; }
+.berry-three { right: 18%; bottom: 176px; width: 14px; height: 14px; }
+
+.cake-flower {
+  position: absolute;
+  z-index: 7;
+  display: grid;
+  width: 31px;
+  height: 31px;
+  place-items: center;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, #fff1a8 0 18%, transparent 19%),
+    radial-gradient(circle at 50% 14%, #efa1c1 0 24%, transparent 25%),
+    radial-gradient(circle at 86% 50%, #efa1c1 0 24%, transparent 25%),
+    radial-gradient(circle at 50% 86%, #efa1c1 0 24%, transparent 25%),
+    radial-gradient(circle at 14% 50%, #efa1c1 0 24%, transparent 25%);
+  color: #fff;
+  font-size: 12px;
+  box-shadow: 0 5px 10px #7f4d7340;
+}
+
+.flower-one { left: 10%; bottom: 174px; rotate: -12deg; }
+.flower-two { right: 8%; bottom: 155px; rotate: 10deg; }
+.flower-three { left: 18%; bottom: 74px; width: 24px; height: 24px; rotate: 18deg; }
+
+.cake-sprinkle {
+  position: absolute;
+  z-index: 8;
+  width: 24px;
+  height: 6px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 18px 10px 0 #7066c9, 36px -4px 0 #ef79aa;
+}
+
+.sprinkle-one { left: 25%; bottom: 118px; rotate: 22deg; }
+.sprinkle-two { right: 25%; bottom: 92px; rotate: -18deg; }
+.sprinkle-three { left: 38%; bottom: 183px; width: 14px; rotate: 80deg; box-shadow: 12px 8px 0 #7066c9; }
+
+birthday-countdown, birthday-celebration, #name-prompt { display: block; width: 100%; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.occasion {
+  display: inline-flex;
+  min-height: 35px;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: #efedff;
+  color: #49419a;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+.occasion-dot {
+  width: 6px;
+  height: 6px;
+  margin-right: 3px;
+  border-radius: 50%;
+  background: #7167d8;
+}
+
+.occasion time { padding-left: 8px; border-left: 1px solid #c5bfed; }
+
+h1 {
+  margin: 25px 0 15px;
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: clamp(45px, 5.8vw, 92px);
+  font-weight: 700;
+  line-height: .99;
+  letter-spacing: -.055em;
+}
+
+h1 span, h1 em { display: block; }
+
+h1 em {
+  padding: .07em .08em .1em 0;
+  color: var(--pink);
+  font-weight: 400;
+  letter-spacing: -.06em;
+}
+
+.intro {
+  max-width: 40ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.countdown {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(5px, .9vw, 13px);
+  width: min(100%, 480px);
+  margin-top: 31px;
+}
+
+.countdown-unit {
+  display: flex;
+  min-height: 83px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 2px;
+  border: 1px solid #ebe8fc;
+  border-radius: 14px;
+  background: #f3f1ff;
+  color: #373087;
+}
+
+.countdown-unit-pink { border-color: #f8e0ed; background: #fff0f7; color: #a43369; }
+
+.countdown-value {
+  font-size: clamp(24px, 2.65vw, 38px);
+  font-weight: 720;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.06em;
+  line-height: 1;
+}
+
+.countdown-value[data-long] { font-size: clamp(15px, 2vw, 29px); }
+
+.countdown-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+.countdown-divider { color: #8f87bd; font-size: 21px; line-height: 1; transform: translateY(-7px); }
+
+.name-form, .birthday-button, birthday-celebration .bag-link { margin-top: 33px; }
+.name-form { width: min(100%, 426px); }
+
+label, legend { display: block; margin-bottom: 9px; font-size: 14px; font-weight: 700; }
+
+.name-form-controls { display: flex; gap: 9px; }
+
+input, select {
+  width: 100%;
+  min-width: 0;
+  min-height: 49px;
+  padding: 0 13px;
+  border: 1px solid #dfddef;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 16px;
+}
+
+input::placeholder { color: #6e7390; opacity: 1; }
+
+.primary-button {
+  display: inline-flex;
+  min-height: 49px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 17px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--blue);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 6px 12px -6px #312d9b95;
+  transition: background-color .18s ease, transform .18s ease;
+}
+
+.primary-button:hover { background: #383494; }
+.primary-button:active { transform: translateY(1px); }
+.primary-button span { font-size: 17px; font-weight: 500; }
+
+.birthday-button {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  gap: 9px;
+  padding: 0 12px;
+  border: 1px solid #e2dff5;
+  border-radius: 10px;
+  background: #f8f7ff;
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: left;
+}
+
+.birthday-button:hover { background: #f0eeff; }
+.button-arrow { margin-left: 4px; font-size: 17px; }
+
+.calendar-icon {
+  position: relative;
+  flex: 0 0 14px;
+  height: 13px;
+  border: 1.4px solid currentColor;
+  border-radius: 3px;
+}
+
+.calendar-icon::before { position: absolute; inset: 3px 0 auto; border-top: 1px solid currentColor; content: ""; }
+
+.birthday-card.is-celebrating {
+  --card-paper: #fcf4fa;
+  border-color: #efd9ea;
+}
+
+birthday-celebration .occasion { background: #fceaf4; color: #9e3062; }
+birthday-celebration .occasion-dot { background: #b73672; }
+birthday-celebration .occasion time { border-color: #e9bcd5; }
+birthday-celebration .intro { font-size: 17px; }
+
+.gift-hint {
+  display: flex;
+  gap: 7px;
+  margin: 27px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.gift-hint span { color: var(--pink); }
+
+birthday-gifts {
+  position: absolute;
+  z-index: 3;
+  inset: 0 0 0 58%;
+  overflow: hidden;
+  border-radius: 0 29px 29px 0;
+  pointer-events: none;
+}
+
+.falling-gift, .locked-wish {
+  --gift-light: #ffd4e6;
+  --gift-color: #e05a91;
+  --gift-dark: #a9346b;
+  --gift-band: #fff3fa;
+}
+
+.falling-gift {
+  position: absolute;
+  display: grid;
+  width: var(--gift-size, 64px);
+  height: var(--gift-size, 64px);
+  min-width: 44px;
+  min-height: 44px;
+  place-items: center;
+  margin: 0;
+  padding: 0;
+  appearance: none;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  pointer-events: auto;
+}
+
+.falling-gift[data-color="blue"], .wish-grid li:nth-child(4n+2) .locked-wish {
+  --gift-light: #c8e8ff;
+  --gift-color: #5d9be3;
+  --gift-dark: #3d5da9;
+  --gift-band: #f4faff;
+}
+
+.falling-gift[data-color="lilac"], .wish-grid li:nth-child(4n+3) .locked-wish {
+  --gift-light: #e3d5fb;
+  --gift-color: #aa7ddd;
+  --gift-dark: #7750ae;
+  --gift-band: #fff6fc;
+}
+
+.falling-gift[data-color="gold"], .wish-grid li:nth-child(4n) .locked-wish {
+  --gift-light: #ffe5ad;
+  --gift-color: #eea84f;
+  --gift-dark: #b36e26;
+  --gift-band: #fff7e1;
+}
+
+.gift-art {
+  position: relative;
+  width: 82%;
+  height: 86%;
+  filter: drop-shadow(0 2px 3px #49255364);
+  transition: scale .18s ease;
+}
+
+.falling-gift:is(:hover, :focus-visible) .gift-art {
+  scale: 1.15;
+  filter: drop-shadow(0 0 2px #fff) drop-shadow(0 2px 4px #28246cb3);
+}
+.gift-art::before, .gift-art::after, .gift-ribbon::before, .gift-ribbon::after,
+.gift-bloom::before, .gift-bloom::after { position: absolute; content: ""; }
+.gift-ribbon, .gift-bloom { position: absolute; }
+
+[data-kind="present"] .gift-art::before {
+  inset: 38% 7% 3%;
+  border-radius: 0 0 13% 13%;
+  background: linear-gradient(140deg, var(--gift-light), var(--gift-color) 75%);
+}
+
+[data-kind="present"] .gift-art::after {
+  inset: 29% 1% 54%;
+  border-radius: 20%;
+  background: linear-gradient(90deg, var(--gift-color), var(--gift-dark));
+  box-shadow: 0 1px 2px #64325532;
+}
+
+[data-kind="present"] .gift-ribbon {
+  z-index: 1;
+  inset: 26% 43% 3%;
+  border-radius: 1px;
+  background: var(--gift-band);
+}
+
+[data-kind="present"] .gift-ribbon::before, [data-kind="present"] .gift-ribbon::after {
+  bottom: 93%;
+  width: 225%;
+  height: 36%;
+  border: max(1px, calc(var(--gift-size, 64px) * .025)) solid var(--gift-dark);
+  border-radius: 65% 70% 40% 70%;
+}
+
+[data-kind="present"] .gift-ribbon::before { right: 38%; rotate: 21deg; }
+[data-kind="present"] .gift-ribbon::after { left: 38%; rotate: -31deg; }
+
+[data-kind="bouquet"] .gift-art::before {
+  inset: 26% 2% 0;
+  clip-path: polygon(0 8%, 58% 22%, 100% 0, 68% 96%, 40% 100%);
+  background: linear-gradient(117deg, var(--gift-color), var(--gift-band) 47%, var(--gift-light) 51%, var(--gift-color));
+}
+
+[data-kind="bouquet"] .gift-ribbon {
+  z-index: 1;
+  inset: 68% 24% 22% 28%;
+  border-radius: 45% 30%;
+  background: var(--gift-dark);
+  rotate: -11deg;
+}
+
+[data-kind="bouquet"] .gift-ribbon::before {
+  inset: 42% 31% -117% 48%;
+  border-radius: 12%;
+  background: var(--gift-dark);
+  rotate: -23deg;
+}
+
+[data-kind="bouquet"] .gift-bloom, [data-kind="bouquet"] .gift-bloom::before, [data-kind="bouquet"] .gift-bloom::after {
+  background: radial-gradient(circle at 50% 50%, #fff2b7 0 16%, transparent 18%),
+    radial-gradient(circle at 50% 25%, var(--gift-color) 0 24%, transparent 27%),
+    radial-gradient(circle at 74% 48%, var(--gift-color) 0 24%, transparent 27%),
+    radial-gradient(circle at 50% 74%, var(--gift-color) 0 24%, transparent 27%),
+    radial-gradient(circle at 25% 50%, var(--gift-color) 0 24%, transparent 27%);
+}
+
+[data-kind="bouquet"] .gift-bloom { top: 0; left: 30%; width: 41%; aspect-ratio: 1; }
+[data-kind="bouquet"] .gift-bloom::before { inset: 44% 56% -39% -51%; rotate: 28deg; }
+[data-kind="bouquet"] .gift-bloom::after { inset: 32% -48% -23% 61%; rotate: -25deg; }
+
+.falling-wish {
+  position: absolute;
+  z-index: 1;
+  width: min(245px, calc(100% - 24px));
+  margin: 0;
+  padding: 11px 14px;
+  border: 1px solid #eed5e9;
+  border-inline-start: 3px solid #d471a0;
+  border-radius: 14px;
+  background: #fff8fefc;
+  box-shadow: 0 8px 24px #4628552e;
+  color: #33204f;
+  font-size: 14px;
+  font-weight: 620;
+  line-height: 1.48;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+
+.falling-wish[data-color="blue"] { border-inline-start-color: #618bd4; }
+.falling-wish[data-color="lilac"] { border-inline-start-color: #9c76cb; }
+.falling-wish[data-color="gold"] { border-inline-start-color: #db9a49; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .falling-wish { animation: wish-reveal .22s ease-out; }
+}
+
+@keyframes wish-reveal {
+  from { opacity: 0; translate: 0 5px; }
+}
+
+.bag-link, .back-home, .reset-bag, #locked-dialog a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.bag-link {
+  width: fit-content;
+  min-height: 56px;
+  padding: 4px 15px 4px 12px;
+  border: 1px solid #dad6f1;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 6px 18px #40388614;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+  transition: border-color .18s, box-shadow .18s;
+}
+
+.birthday-card + .bag-link { margin: 20px auto 0; }
+.bag-link img { margin-top: -9px; }
+.bag-link:hover { border-color: #a69fee; box-shadow: 0 6px 18px #40388626; }
+
+.bag-count {
+  min-width: 55px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: #eeecff;
+  color: var(--blue);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.wish-bag {
+  padding: clamp(24px, 3.2vw, 46px);
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  background: linear-gradient(120deg, #fff, #faf8ff 50%, #fff6fb);
+  box-shadow: 0 24px 70px -38px #3e39834a;
+}
+
+.bag-header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 34px;
+}
+
+.bag-header img { rotate: -7deg; }
+.bag-heading h1 { margin: 0 0 20px; font-size: clamp(42px, 4.5vw, 65px); }
+.bag-heading h1 em { display: inline; padding: 0; }
+.bag-progress { display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 650; color: var(--blue); }
+
+.bag-progress progress {
+  width: 155px;
+  height: 8px;
+  appearance: none;
+  overflow: hidden;
+  border: 0;
+  border-radius: 6px;
+  background: #e9e7fb;
+}
+
+.bag-progress progress::-webkit-progress-bar { background: #e9e7fb; }
+.bag-progress progress::-webkit-progress-value { border-radius: 6px; background: linear-gradient(90deg, #6861d7, #e580ad); }
+.bag-progress progress::-moz-progress-bar { border-radius: 6px; background: linear-gradient(90deg, #6861d7, #e580ad); }
+
+.bag-actions, .reset-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.back-home, .reset-bag, #cancel-reset {
+  min-height: 44px;
+  padding: 0 15px;
+  border: 1px solid #dcd8f5;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--blue);
+  font-weight: 650;
+  font-size: 14px;
+}
+
+.back-home span, .reset-bag span { font-size: 18px; }
+.back-home:hover, #cancel-reset:hover { background: #eeecff; }
+.reset-bag { color: #ac346c; border-color: #efc9db; }
+.reset-bag:enabled:hover { background: #ffebf5; }
+.reset-bag:disabled { color: #76768d; border-color: var(--border); background: transparent; }
+.reset-actions { justify-content: flex-end; }
+#confirm-reset { min-height: 44px; background: #ad3268; }
+#confirm-reset:hover { background: #8c2353; }
+
+.wish-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wish-grid li {
+  display: grid;
+  min-height: 184px;
+  border-radius: 18px;
+}
+
+.locked-wish {
+  display: grid;
+  place-items: center;
+  border: 1px dashed #d6d1eb;
+  border-radius: inherit;
+  background: #f4f1fc;
+  transition: border-color .18s, background-color .18s;
+}
+
+.locked-wish .gift-art { width: 72px; height: 75px; }
+.locked-wish:hover { background: #eeebff; border-color: #837bd2; }
+.locked-wish:is(:hover, :focus-visible) .gift-art { scale: 1.1; }
+
+.gift-question {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: 27px;
+  height: 27px;
+  place-items: center;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #383074;
+  font-size: 18px;
+  font-weight: 750;
+  box-shadow: 0 1px 4px #69475826;
+}
+
+.collected-wish {
+  align-content: center;
+  gap: 10px;
+  padding: 18px;
+  border: 1px solid #f4cedf;
+  background: linear-gradient(145deg, #fff, #fff2f7);
+  box-shadow: 0 4px 12px #7338680c;
+  font-size: 15px;
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.collected-wish::before { content: "♥"; color: #d75589; font-size: 21px; line-height: 1; }
+.collected-wish:nth-child(even) { border-color: #cdd8f9; background: linear-gradient(145deg, #fff, #eef3ff); }
+.collected-wish:nth-child(even)::before { color: #6961d4; }
+#locked-help, #reset-help { margin: 0 0 22px; color: var(--muted); line-height: 1.6; }
+
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 22px 0 24px;
+  color: #555a7e;
+  font-size: 12px;
+  text-align: center;
+}
+
+.privacy-icon {
+  position: relative;
+  width: 10px;
+  height: 8px;
+  flex: 0 0 10px;
+  margin-top: 3px;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+}
+
+.privacy-icon::before { position: absolute; inset: -5px 1px auto; height: 5px; border: 1px solid currentColor; border-bottom: 0; border-radius: 6px 6px 0 0; content: ""; }
+
+.settings-dialog {
+  width: min(448px, calc(100% - 36px));
+  max-height: calc(100% - 36px);
+  padding: 25px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 26px 90px #2822564a;
+}
+
+.settings-dialog::backdrop { background: #22204a65; backdrop-filter: blur(5px); }
+
+.dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 22px; }
+.dialog-header h2 { margin: 0; font-family: "Times New Roman", Georgia, serif; font-size: clamp(23px, 6vw, 30px); letter-spacing: -.035em; }
+
+.close-button {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  place-items: center;
+  padding: 0 0 2px;
+  border: 0;
+  border-radius: 10px;
+  background: #f1effc;
+  color: var(--ink);
+  font-size: 24px;
+  line-height: 1;
+}
+
+.close-button:hover { background: #e8e4fb; }
+.settings-dialog fieldset { min-width: 0; margin: 20px 0; padding: 0; border: 0; }
+.optional { color: var(--muted); font-size: 12px; font-weight: 400; }
+.date-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.field-help, .error-message { margin: 8px 0 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.error-message { color: #a12457; }
+.text-button { margin-top: 8px; padding: 5px 0; border: 0; background: transparent; color: var(--blue); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+.save-button { width: 100%; }
+
+#celebration-canvas {
+  position: fixed;
+  z-index: 5;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+@media (max-width: 1020px) {
+  .wish-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1100px) {
+  .birthday-cake {
+    right: 10%;
+    bottom: 16%;
+    transform: scale(1.2);
+    transform-origin: center bottom;
+  }
+}
+
+@media (max-width: 900px) {
+  .page { width: calc(100% - 44px); }
+  .bag-actions { flex-direction: column; align-items: stretch; }
+  .birthday-content { width: 68%; padding-block: 49px 42px; padding-right: 13%; }
+  .countdown-unit { min-height: 70px; }
+  .countdown { margin-top: 24px; }
+  .name-form, .birthday-button, birthday-celebration .bag-link { margin-top: 26px; }
+}
+
+@media (min-width: 691px) {
+  .birthday-card:has(+ .bag-link:not([hidden])) {
+    min-height: clamp(560px, 100svh - 122px, 900px);
+  }
+  .birthday-card:has(+ .bag-link:not([hidden])) .birthday-content { padding-block: 30px; }
+}
+
+@media (max-width: 690px) {
+  .page { width: min(450px, calc(100% - 32px)); padding-top: 18px; }
+  .birthday-card {
+    --birthday-image-space: clamp(264px, 80vw, 375px);
+    display: block;
+    min-height: 0;
+    padding-bottom: var(--birthday-image-space);
+    border-radius: 23px;
+    background: linear-gradient(180deg, #faf8ff 0 58%, #dfdaf7);
+  }
+  .birthday-cake {
+    right: 50%;
+    bottom: 12px;
+    width: 220px;
+    height: 280px;
+    transform: translateX(50%) scale(.87);
+    transform-origin: bottom center;
+  }
+  .birthday-card::before {
+    position: absolute;
+    inset: auto 0 0;
+    height: var(--birthday-image-space);
+    border-radius: 0 0 22px 22px;
+    background: linear-gradient(var(--card-paper), transparent 22%);
+    content: "";
+    pointer-events: none;
+  }
+  .birthday-content { width: 100%; padding: 32px 21px 22px; border-radius: 22px 22px 0 0; background: var(--card-paper); }
+  h1 { margin-top: 21px; font-size: clamp(43px, 10.6vw, 61px); }
+  .intro { font-size: 15px; }
+  .countdown { gap: clamp(4px, 1.65vw, 9px); }
+  .countdown-unit { border-radius: 11px; }
+  .countdown-value { font-size: clamp(24px, 6.3vw, 34px); }
+  .countdown-label { font-size: 9px; }
+  .countdown-divider { font-size: 17px; }
+  birthday-gifts { inset: auto 0 0; height: var(--birthday-image-space); border-radius: 0 0 22px 22px; }
+  .gift-hint { margin-top: 17px; }
+  .site-footer { padding-block: 16px 20px; }
+  .birthday-card:has(+ .bag-link:not([hidden])) {
+    --birthday-image-space: clamp(260px, 100svh - 510px, min(84vw, 375px));
+  }
+  .birthday-card:has(+ .bag-link:not([hidden])) .birthday-content { padding-block: 22px 16px; }
+  .birthday-card + .bag-link { margin-top: 14px; }
+  .wish-bag { padding: 20px 14px; border-radius: 23px; }
+  .bag-header { flex-wrap: wrap; gap: 16px 12px; margin-bottom: 18px; }
+  .bag-header img { width: 20%; height: auto; }
+  .bag-heading { flex: 1; }
+  .bag-heading h1 { margin-bottom: 12px; font-size: clamp(27px, 8.5vw, 40px); }
+  .bag-progress { gap: 7px; font-size: 12px; }
+  .bag-progress progress { width: 32%; }
+  .bag-actions { flex-direction: row; width: 100%; }
+  .bag-actions > * { flex: 1 0 auto; gap: 6px; padding-inline: 8px; font-size: 13px; }
+  .wish-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .wish-grid li { min-height: 124px; border-radius: 14px; }
+  .collected-wish { padding: 12px; font-size: 14px; }
+  .locked-wish .gift-art { width: 60px; height: 63px; }
+}
+
+@media (max-width: 345px) {
+  .birthday-content { padding-inline: 15px; }
+  .name-form-controls { flex-direction: column; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
+/* 1. Phủ ánh sáng khối trụ + bóng sát đáy lên trên sọc chéo */
+.cake-layer {
+  background:
+    linear-gradient(90deg, #6e2d5240 0%, #ffffff4d 24%, transparent 48%, transparent 72%, #5e26484d 100%),
+    linear-gradient(180deg, transparent 78%, #6e2d522e 100%),
+    linear-gradient(140deg, #fffaf2 0 17%, #f5b7cf 18% 43%, #fffaf2 44% 57%, #dc78a5 58% 100%);
+  box-shadow: inset 0 -10px 18px #6e2d5224;
+}
+
+/* 2. Thay vành kem ngang phẳng bằng kem chảy giọt dài–ngắn kèm bóng dày */
+.cake-layer::before {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 96px;
+  border-radius: 0;
+  box-shadow: none;
+  content: "";
+  background:
+    radial-gradient(50% 100% at 50% 0, #fffaf2 97%, transparent 99%) 0 0 / 100% 44px,
+    linear-gradient(#fffaf2, #fffaf2) 12% 14px / 14px 38px,
+    radial-gradient(circle, #fffaf2 94%, transparent 99%) 12% 45px / 14px 14px,
+    linear-gradient(#fffaf2, #fffaf2) 25% 16px / 16px 50px,
+    radial-gradient(circle, #fffaf2 94%, transparent 99%) 25% 58px / 16px 16px,
+    linear-gradient(#fffaf2, #fffaf2) 41% 20px / 14px 36px,
+    radial-gradient(circle, #fffaf2 94%, transparent 99%) 41% 49px / 14px 14px,
+    linear-gradient(#fffaf2, #fffaf2) 58% 20px / 18px 56px,
+    radial-gradient(circle, #fffaf2 94%, transparent 99%) 58% 67px / 18px 18px,
+    linear-gradient(#fffaf2, #fffaf2) 75% 16px / 16px 46px,
+    radial-gradient(circle, #fffaf2 94%, transparent 99%) 75% 54px / 16px 16px,
+    linear-gradient(#fffaf2, #fffaf2) 88% 14px / 14px 36px,
+    radial-gradient(circle, #fffaf2 94%, transparent 99%) 88% 43px / 14px 14px;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 3px 0 #d588ad55) drop-shadow(0 6px 8px #6e2d5224);
+}
+
+/* Hạ nhẹ cụm cốm trái xuống để không bị giọt kem đè lên */
+.sprinkle-one { bottom: 76px; }
+
+/* 3. Tận dụng ::before của .cake-decorations làm viền kem sò/ngọc trai quanh đáy bánh */
+.cake-decorations::before {
+  position: absolute;
+  left: 4%;
+  bottom: 0;
+  width: 92%;
+  height: 50px;
+  content: "";
+  background:
+    radial-gradient(ellipse 13px 9px at 5% 23px, #fffef9 0%, #fff2f6 65%, #e5b8cc 97%, transparent 100%),
+    radial-gradient(ellipse 13px 9px at 14% 29px, #fffef9 0%, #fff2f6 65%, #e5b8cc 97%, transparent 100%),
+    radial-gradient(ellipse 13px 9px at 23% 32px, #fffef9 0%, #fff2f6 65%, #e5b8cc 97%, transparent 100%),
+    radial-gradient(ellipse 13px 9px at 32% 34.5px, #fffef9 0%, #fff2f6 65%, #e5b8cc 97%, transparent 100%),
+    radial-gradient(ellipse 13px 9px at 41% 35.6px, #fffef9 0%, #fff2f6 65%, #e5b8cc 97%, transparent 100%),
+    radial-gradient(ellipse 13px 9px at 50% 36px, #fffef9 0%, #fff2f6 65%, #e5b8cc 97%, transparent 100%),
+    radial-gradient(ellipse 13px 9px at 59% 35.6px, #fffef9 0%, #fff2f6 65%, #e5b8cc 97%, transparent 100%),
+    radial-gradient(ellipse 13px 9px at 68% 34.5px, #fffef9 0%, #fff2f6 65%, #e5b8cc 97%, transparent 100%),
+    radial-gradient(ellipse 13px 9px at 77% 32px, #fffef9 0%, #fff2f6 65%, #e5b8cc 97%, transparent 100%),
+    radial-gradient(ellipse 13px 9px at 86% 29px, #fffef9 0%, #fff2f6 65%, #e5b8cc 97%, transparent 100%),
+    radial-gradient(ellipse 13px 9px at 95% 23px, #fffef9 0%, #fff2f6 65%, #e5b8cc 97%, transparent 100%);
+  filter: drop-shadow(0 3px 3px #6b356433);
+}
+
+/* 4. Đĩa rộng và dày cạnh hơn để đỡ được hàng kem chân bánh */
+.cake-plate {
+  bottom: -2px;
+  width: 118%;
+  height: 62px;
+  background: linear-gradient(180deg, #ffffff 0%, #ece9fa 58%, #c7bfe8 100%);
+  box-shadow: 0 4px 0 #b8aedf, 0 14px 24px #4d427d30;
+}
+/* Thân trụ: khớp trục giữa nắp (14 + 158 = 172px), có bóng vồng 3D */
+.cake-layer {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 14px;
+  width: 92%;
+  height: 158px;
+  transform: translateX(-50%);
+  overflow: hidden;
+  border: 0;
+  border-radius: 0 0 50% 50% / 0 0 23px 23px;
+  background:
+    linear-gradient(90deg, #6e2d5240 0%, #ffffff4d 24%, transparent 48%, transparent 72%, #5e26484d 100%),
+    linear-gradient(180deg, transparent 78%, #6e2d522e 100%),
+    linear-gradient(140deg, #fffaf2 0 17%, #f5b7cf 18% 43%, #fffaf2 44% 57%, #dc78a5 58% 100%);
+  box-shadow: inset 0 -10px 18px #6e2d5224;
+}
+
+/* Kem chảy tròn đầu (closest-side) + vành kem trên dày đều 19px quanh mép */
+.cake-layer::before {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 96px;
+  border-radius: 0;
+  box-shadow: none;
+  content: "";
+  background:
+    linear-gradient(#fffaf2, #fffaf2) 0 0 / 100% 20px,
+    radial-gradient(50% 100% at 50% 0, #fffaf2 97%, transparent 100%) 0 19px / 100% 23px,
+    linear-gradient(#fffaf2, #fffaf2) 12% 22px / 14px 28px,
+    radial-gradient(circle closest-side, #fffaf2 96%, transparent 100%) 12% 43px / 14px 14px,
+    linear-gradient(#fffaf2, #fffaf2) 25% 26px / 16px 38px,
+    radial-gradient(circle closest-side, #fffaf2 96%, transparent 100%) 25% 56px / 16px 16px,
+    linear-gradient(#fffaf2, #fffaf2) 41% 28px / 14px 26px,
+    radial-gradient(circle closest-side, #fffaf2 96%, transparent 100%) 41% 47px / 14px 14px,
+    linear-gradient(#fffaf2, #fffaf2) 58% 28px / 18px 46px,
+    radial-gradient(circle closest-side, #fffaf2 96%, transparent 100%) 58% 65px / 18px 18px,
+    linear-gradient(#fffaf2, #fffaf2) 75% 26px / 16px 34px,
+    radial-gradient(circle closest-side, #fffaf2 96%, transparent 100%) 75% 52px / 16px 16px,
+    linear-gradient(#fffaf2, #fffaf2) 88% 22px / 14px 26px,
+    radial-gradient(circle closest-side, #fffaf2 96%, transparent 100%) 88% 41px / 14px 14px;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 3px 0 #d588ad55) drop-shadow(0 6px 8px #6e2d5224);
+}
+
+/* Mặt trên: bottom 149 + height 46 = 195px → trục giữa = 172px */
+.cake-top {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: 149px;
+  width: 92%;
+  height: 46px;
+  transform: translateX(-50%);
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 38% 34%, #fffef9 0%, #f7d2e1 72%, #eab7cc 100%);
+  box-shadow: inset 0 -3px 8px #b95f8c1f;
+}
+
+/* Đĩa rộng + bóng tiếp xúc */
+.cake-plate {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: -2px;
+  width: 118%;
+  height: 62px;
+  transform: translateX(-50%);
+  border: 0;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ffffff 0%, #ece9fa 58%, #c7bfe8 100%);
+  box-shadow: 0 4px 0 #b8aedf, 0 14px 24px #4d427d30;
+}
+
+.cake-plate::before {
+  position: absolute;
+  inset: 6px 8%;
+  border-radius: 50%;
+  background: #5b437d36;
+  filter: blur(5px);
+  content: "";
+}
+
+/* Nến: đẩy sọc bóng sang trái để khỏi cắt số 1 và 9 */
+.cake-candles {
+  bottom: 175px;
+}
+
+.cake-candle {
+  place-items: center;
+  padding-top: 6px;
+  background:
+    linear-gradient(90deg, transparent 0 14%, #ffffff55 15% 26%, transparent 27%),
+    linear-gradient(180deg, #f3bbd0, #ce70a1);
+}
+
+.cake-candle:nth-child(even) {
+  background:
+    linear-gradient(90deg, transparent 0 14%, #ffffff55 15% 26%, transparent 27%),
+    linear-gradient(180deg, #cac5f4, #7770c9);
+}
+
+.candle-digit {
+  margin: 0;
+}
+
+/* Bỏ viền trắng sticker ở hạt ngọc & hoa, ẩn ký tự ✦ trắng */
+.cake-berry {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  box-shadow: 0 3px 5px #51478342;
+}
+
+.berry-one { left: 14%; bottom: 162px; }
+.berry-two { right: 14%; bottom: 162px; }
+.berry-three { right: 26%; bottom: 178px; width: 12px; height: 12px; }
+
+.cake-flower {
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 0;
+  background:
+    radial-gradient(circle at 50% 50%, #fff1a8 0 20%, transparent 21%),
+    radial-gradient(circle at 50% 24%, #f4a4c4 0 22%, transparent 23%),
+    radial-gradient(circle at 76% 50%, #f4a4c4 0 22%, transparent 23%),
+    radial-gradient(circle at 50% 76%, #f4a4c4 0 22%, transparent 23%),
+    radial-gradient(circle at 24% 50%, #f4a4c4 0 22%, transparent 23%);
+  color: transparent;
+  box-shadow: none;
+  filter: drop-shadow(0 2px 3px #7f4d7340);
+}
+
+.flower-one { left: 18%; bottom: 152px; rotate: -12deg; }
+.flower-two { right: 18%; bottom: 152px; rotate: 10deg; }
+.flower-three { left: 16%; bottom: 70px; width: 20px; height: 20px; rotate: 18deg; }
+
+/* Tách cụm cốm khỏi bông hoa trái cho hết thành kẹo mút */
+.cake-sprinkle {
+  width: 18px;
+  height: 5px;
+  box-shadow: 16px 9px 0 #7066c9, 32px -4px 0 #ef79aa;
+}
+
+.sprinkle-one { left: 35%; bottom: 56px; rotate: 16deg; }
+.sprinkle-two { right: 22%; bottom: 64px; rotate: -18deg; }
+.sprinkle-three { left: 32%; bottom: 174px; width: 12px; height: 4px; rotate: 75deg; box-shadow: 10px 6px 0 #7066c9; }
+
+.cake-layer::before {
+  height: 100%; /* giữ bóng chạy liền xuống đáy, không bị ngắt ngang */
+  box-shadow:
+    inset 16px 0 18px -10px #7a385c26,
+    inset -18px 0 20px -10px #6a2d4e36;
+  /* thêm 2 dòng này vào cuối background (nhớ dấu phẩy ở dòng trước):
+    linear-gradient(#fffaf2, #fffaf2) 88% 22px / 14px 26px,
+    radial-gradient(circle closest-side, #fffaf2 96%, transparent 100%) 88% 41px / 14px 14px
+  */
+}
