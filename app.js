@@ -1,7 +1,7 @@
 const BIRTHDAY_CONFIG = {
   name: "Mỹ Phương",
   birthYear: 2007,
-  wish: "Chúc bạn tuổi mới gặp nhiều điều dịu dàng, có thật nhiều lý do để mỉm cười và sớm biến điều ước hôm nay thành hiện thực!",
+  wish: "Chúc Mỹ Phương tuổi mới thật nhiều niềm vui, hạnh phúc và thành công trong mọi việc nhó! 🎉🎂",
 };
 
 const pagePath = new URL(".", location.href).pathname;
@@ -64,7 +64,7 @@ class BirthdayCountdown extends HTMLElement {
 
   updateBirthday(key, label, name) {
     updateOccasion(this, key, label);
-    this.querySelector(".intro").textContent = `${name} ơi, cùng đếm ngược đến ngày thổi nến nhé!`;
+    this.querySelector(".intro").textContent = `${name} ơi, cùng đếm ngược cho tuổi già thoi nào:)`;
   }
 
   tick(milliseconds) {
